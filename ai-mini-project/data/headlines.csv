@@ -1,0 +1,121 @@
+headline_id,published_at,source,headline,snippet
+H001,2026-12-17T06:00:00Z,Metro Daily,City Council Approves New Bus Lane Plan,The council voted 9-3 to add dedicated bus lanes along three main corridors starting next month.
+H002,2026-12-17T06:10:00Z,Market Watch,Quarterly Retail Sales Rise Two Percent,Department stores and online retailers reported a two percent sales increase over the prior quarter.
+H003,2026-12-17T06:15:00Z,Tech Wire,Open Source Browser Releases Faster Engine,Version 4.2 introduces a new rendering module that reduces page load times in benchmarks.
+H004,2026-12-17T06:20:00Z,Sports Ledger,Rovers Defeat City United 2-1 in League Match,Rovers scored twice in the second half to secure a 2-1 home victory.
+H005,2026-12-17T06:25:00Z,Science Bulletin,Astronomers Map Dust Rings Around Nearby Star,Researchers used infrared telescopes to measure dust distribution around a star 40 light-years away.
+H006,2026-12-17T06:30:00Z,Screen Beat,Animated Film Announces Sequel for Summer Release,The studio confirmed a sequel will arrive in theaters next summer with the original director.
+H007,2026-12-17T06:35:00Z,Civic Herald,Public Library Extends Evening Reading Hours,Three branch libraries will stay open until 9 p.m. on weekdays beginning in January.
+H008,2026-12-17T06:40:00Z,Metro Daily,You Will Not Believe What Happened at the Bus Lane Vote!,A dramatic night at city hall left residents talking about transit changes.
+H009,2026-12-17T06:45:00Z,Market Watch,Central Bank Holds Benchmark Rate Steady,Policymakers kept the key lending rate unchanged following recent inflation data.
+H010,2026-12-17T06:50:00Z,Tech Wire,New Battery Prototype Charges to Eighty Percent in Ten Minutes,Lab tests showed the silicon-anode cell maintained capacity across 500 charge cycles.
+H011,2026-12-17T07:00:00Z,Sports Ledger,National Swim Team Sets Relay Record at Regional Meet,Four swimmers finished the 4x100m freestyle relay 0.4 seconds faster than the previous mark.
+H012,2026-12-17T07:05:00Z,Science Bulletin,Study Tracks Soil Moisture Across River Basin,Sensors placed across 60 sites recorded rainfall absorption rates over two years.
+H013,2026-12-17T07:10:00Z,Screen Beat,Regional Theater Festival Opens With Twelve Plays,Performances in three languages will run over ten days at the downtown cultural center.
+H014,2026-12-17T07:15:00Z,Civic Herald,Water Authority Schedules Routine Pipe Maintenance,Water pressure may be lower in northside neighborhoods on Tuesday from 1 a.m. to 5 a.m.
+H015,2026-12-17T07:20:00Z,Metro Daily,Critics Call Bus Lane Vote a Disaster While Supporters Hail Progress,Debate continues over how dedicated lanes will affect car traffic and commute times.
+H016,2026-12-17T07:25:00Z,Market Watch,Port Authority Reports Higher Container Volume in November,Cargo throughput rose six percent year-over-year as holiday shipments moved through terminals.
+H017,2026-12-17T07:30:00Z,Tech Wire,Chipmaker Unveils Low-Power Microcontroller for Sensors,The new chip targets industrial monitoring devices with sleep current under two microamps.
+H018,2026-12-17T07:35:00Z,Sports Ledger,Marathon Registration Opens for Spring Race,"Organizers opened sign-ups for the 10 km, half-marathon, and full marathon courses."
+H019,2026-12-17T07:40:00Z,Science Bulletin,Botanists Catalog Twenty Orchids in Highland Reserve,Field surveys documented flowering species across elevations above 1500 meters.
+H020,2026-12-17T07:45:00Z,Screen Beat,Composer Releases Soundtrack Album for Nature Documentary,The 18-track score features acoustic instruments recorded with a local ensemble.
+H021,2026-12-17T07:50:00Z,Satire Weekly,Local Pigeon Elected Mayor After Promising Unlimited Breadcrumbs,In a totally real election no one actually held a pigeon won every single precinct.
+H022,2026-12-17T07:55:00Z,Market Watch,Small Business Loan Applications Up Four Percent This Quarter,Lenders reported steady demand for equipment upgrades and working capital.
+H023,2026-12-17T08:00:00Z,Tech Wire,Cloud Storage Provider Adds Automatic File Version History,Users can now restore earlier versions of documents deleted within the past 30 days.
+H024,2026-12-17T08:05:00Z,Sports Ledger,University Cricket Squad Advances to Semifinals,A five-wicket win in the quarterfinal moved the team into next week's knockout round.
+H025,2026-12-17T08:10:00Z,Science Bulletin,Meteorologists Deploy Weather Balloons Ahead of Winter Front,Upper-air measurements will help forecast temperature drops across the region.
+H026,2026-12-17T08:15:00Z,Screen Beat,Bookstore Chain Hosts Weekend Author Reading Series,Six local writers will discuss recent novels and answer audience questions.
+H027,2026-12-17T08:20:00Z,Civic Herald,Park Department Plants 400 Shade Trees Along Greenway,Volunteers and city crews planted native saplings along the riverside trail.
+H028,2026-12-17T08:25:00Z,Metro Daily,This One Weird Trick Will Change How You Commute Forever!,Click inside to see what drivers are saying about morning traffic.
+H029,2026-12-17T08:30:00Z,Market Watch,Airline Adds Twice-Weekly Flights Between Two Regional Hubs,Service begins in February using 150-seat narrow-body aircraft.
+H030,2026-12-17T08:35:00Z,Tech Wire,Researchers Publish Dataset of Traffic Sign Images,"The public dataset contains 15,000 labeled images captured in daylight and rain."
+H031,2026-12-17T08:40:00Z,Sports Ledger,Table Tennis Open Draws 180 Players to Indoor Arena,Matches across junior and senior divisions will take place over three days.
+H032,2026-12-17T08:45:00Z,Science Bulletin,Oceanographers Measure Coral Recovery Near Reef Sanctuary,Annual dives tracked new coral growth across twelve monitored plots.
+H033,2026-12-17T08:50:00Z,Screen Beat,Streaming Platform Adds Subtitles in Eight Additional Languages,Catalog titles will roll out with expanded subtitle support starting this month.
+H034,2026-12-17T08:55:00Z,Civic Herald,Municipal Transit Launches Mobile Fare Card Top-Up,Riders can add balance to smart cards using the transit agency app.
+H035,2026-12-17T09:00:00Z,Metro Daily,Committee Reviews School Bus Route Safety Guidelines,Officials examined loading zones and stop locations ahead of the next term.
+H036,2026-12-17T09:05:00Z,Market Watch,Agricultural Cooperative Reports Higher Rice Harvest Yield,Favorable monsoon rainfall supported output across member farms this season.
+H037,2026-12-17T09:10:00Z,Tech Wire,Developer Tooling Adds Faster Python Linting Checks,The update checks style and type rules across large repositories in seconds.
+H038,2026-12-17T09:15:00Z,Sports Ledger,Badminton Doubles Pair Wins Invitational Title,The duo won the final in straight games after a 42-minute match.
+H039,2026-12-17T09:20:00Z,Science Bulletin,Solar Observatory Records Moderate Geomagnetic Activity,Space weather monitors noted minor auroral activity at high latitudes.
+H040,2026-12-17T09:25:00Z,Screen Beat,Museum Opens Exhibition on Vintage Poster Design,Display features lithograph prints from mid-century film and travel campaigns.
+H041,2026-12-17T09:30:00Z,Civic Herald,Fire Department Distributes Smoke Alarm Guide to Residents,The checklist covers battery replacement schedules and home escape plans.
+H042,2026-12-17T09:35:00Z,Metro Daily,Town Hall Meeting Scheduled on Zoning Rules Next Thursday,Residents can register to speak for three minutes on proposed neighborhood updates.
+H043,2026-12-17T09:40:00Z,Market Watch,Electronics Exporter Expands Assembly Line in Industrial Park,The facility adds 250 jobs for circuit board testing and packaging.
+H044,2026-12-17T09:45:00Z,Tech Wire,Open Robotics Framework Adds Simpler Motor Control API,Engineers can configure wheel velocity profiles with fewer lines of code.
+H045,2026-12-17T09:50:00Z,Sports Ledger,Cycling Club Announces Saturday Charity Ride Route,Riders can choose between a 25 km loop and a 60 km hill route.
+H046,2026-12-17T09:55:00Z,Science Bulletin,Chemists Test Biodegradable Packaging Film From Seaweed,Lab samples showed decomposition in compost within six weeks.
+H047,2026-12-17T10:00:00Z,Screen Beat,Indie Game Studio Shares Gameplay Trailer for Puzzle Title,The game focuses on light refraction mechanics across forty rooms.
+H048,2026-12-17T10:05:00Z,Civic Herald,Waste Collection Schedule Shifts Slightly for Holiday Week,Thursday pickup moves to Friday for households in Zone B.
+H049,2026-12-17T10:10:00Z,Metro Daily,State Audit Releases Annual Report on Highway Maintenance,The report lists completed bridge repairs and resurfacing mileage for the fiscal year.
+H050,2026-12-17T10:15:00Z,Market Watch,Coffee Roaster Opens Third Cafe in Commercial District,The new location seats 45 customers and offers takeaway cold brew.
+H051,2026-12-17T10:20:00Z,Tech Wire,Audio Codec Update Improves Voice Clarity in Noisy Calls,Background suppression filters steady fan and traffic noise more cleanly.
+H052,2026-12-17T10:25:00Z,Sports Ledger,Hockey Club Appoints New Youth Coaching Coordinator,The role will oversee skills clinics for players aged eight to sixteen.
+H053,2026-12-17T10:30:00Z,Science Bulletin,Geologists Analyze Core Samples From Coastal Cliff,Sediment layers offer clues about past sea-level shifts in the region.
+H054,2026-12-17T10:35:00Z,Screen Beat,Symphony Orchestra Announces Winter Chamber Concert Dates,Three evening programs will feature string quartets and wind quintets.
+H055,2026-12-17T10:40:00Z,Civic Herald,Community Center Offers Free Digital Literacy Classes,"Sessions cover basic spreadsheets, email safety, and online forms."
+H056,2026-12-17T10:45:00Z,Metro Daily,Election Office Publishes Polling Station List for District,Voters can look up assigned centers by postal code on the official site.
+H057,2026-12-17T10:50:00Z,Market Watch,Textile Mill Upgrades Looms to Cut Energy Use,New motors are projected to reduce electricity draw per meter of fabric.
+H058,2026-12-17T10:55:00Z,Tech Wire,Security Advisory Urges Update for Router Firmware,Patch addresses a memory boundary issue identified in recent testing.
+H059,2026-12-17T11:00:00Z,Sports Ledger,Chess Federation Hosts Rapid Tournament for Club Players,Participants will play seven rounds with a 15-minute clock per side.
+H060,2026-12-17T11:05:00Z,Science Bulletin,Researchers Study Pollinator Visits in Urban Rooftop Gardens,Observations compared bee and butterfly activity across native flower beds.
+H061,2026-12-17T11:10:00Z,Screen Beat,Drama Series Renewed for Second Season After Streaming Debut,Production is scheduled to begin in the spring following script revisions.
+H062,2026-12-17T11:15:00Z,Civic Herald,Streetlights Upgraded to LED Fixtures on Harbor Road,Forty-eight older lamps were replaced with directional LED units.
+H063,2026-12-17T11:20:00Z,Metro Daily,Local Council Debates Parking Meter Rates Near Market,Proposed adjustments range from no change to a modest hourly increase.
+H064,2026-12-17T11:25:00Z,Market Watch,Logistics Firm Launches Electric Delivery Vans in Metro Area,Twenty electric vans will handle last-mile parcel routes starting Monday.
+H065,2026-12-17T11:30:00Z,Tech Wire,Database Engine Adds Faster Index Rebuild for Large Tables,Background compaction lowers lock contention during peak write hours.
+H066,2026-12-17T11:35:00Z,Sports Ledger,Basketball League Releases Second-Half Schedule,Teams will play fourteen regular-season games before postseason brackets begin.
+H067,2026-12-17T11:40:00Z,Science Bulletin,Acoustic Survey Maps Whale Calls Off Southern Coast,Hydrophones recorded seasonal vocalizations over a four-week deployment.
+H068,2026-12-17T11:45:00Z,Screen Beat,Art Gallery Hosts Weekend Printmaking Workshop for Beginners,Participants will carve linoleum blocks and pull small edition prints.
+H069,2026-12-17T11:50:00Z,Civic Herald,Health Clinic Extends Vaccination Hours on Saturdays,Walk-in appointments will be available from 9 a.m. to 2 p.m.
+H070,2026-12-17T11:55:00Z,Metro Daily,Budget Committee Holds Public Hearing on Capital Projects,"Department heads presented cost estimates for road, bridge, and park work."
+H071,2026-12-17T12:00:00Z,Market Watch,Book Publisher Reports Growth in Digital Audio Sales,Audiobook downloads rose eleven percent compared with the prior year.
+H072,2026-12-17T12:05:00Z,Tech Wire,Compiler Release Adds Clearer Error Messages for Type Mismatches,Diagnostics now highlight suggested fixes for common generic type errors.
+H073,2026-12-17T12:10:00Z,Sports Ledger,Track Club Sets Winter Indoor Training Sessions,Coaches will run sprint mechanics and endurance workouts twice a week.
+H074,2026-12-17T12:15:00Z,Science Bulletin,Team Tests Low-Cost Air Quality Sensors Near Highway,Data collected over three months will be compared with reference stations.
+H075,2026-12-17T12:20:00Z,Screen Beat,Folk Music Duo Announces Tour of Small Coastal Venues,Ten acoustic shows are scheduled across January and February.
+H076,2026-12-17T12:25:00Z,Civic Herald,Transit Agency Adds Weekend Shuttle to Botanical Garden,Buses will run every thirty minutes on Saturdays and Sundays.
+H077,2026-12-17T12:30:00Z,Metro Daily,Policy Panel Reviews Water Conservation Targets for Summer,Members examined reservoir levels and industrial recycling benchmarks.
+H078,2026-12-17T12:35:00Z,Market Watch,Bakery Chain Introduces Whole-Grain Bread Line Across Stores,Three new loaves were added to daily shelves following customer trials.
+H079,2026-12-17T12:40:00Z,Tech Wire,Mapping Library Adds Offline Tile Caching for Field Apps,Field workers can download regional map tiles ahead of low-signal trips.
+H080,2026-12-17T12:45:00Z,Sports Ledger,Rowing Regatta Attracts Sixteen Crews to River Course,"Races over 1,500 meters began at sunrise under calm water conditions."
+H081,2026-12-17T12:50:00Z,Science Bulletin,Paleontologists Describe Fossil Plant Leaves From Ancient Lakebed,Specimens show warm-climate flora from millions of years ago.
+H082,2026-12-17T12:55:00Z,Screen Beat,Cinema Club Screens Classic Silent Films With Live Piano,Two matinee screenings are scheduled at the heritage auditorium this Sunday.
+H083,2026-12-17T13:00:00Z,Civic Herald,City Opens New Bike Repair Stand at Central Plaza,Cyclists can use basic tools and a floor pump free of charge.
+H084,2026-12-17T13:05:00Z,Metro Daily,Advisory Board Releases Draft Guidelines on Public Wi-Fi,"Recommendations cover session timeouts, filtering, and access points."
+H085,2026-12-17T13:10:00Z,Market Watch,Hardware Store Chain Reports Steady Renovation Supply Demand,"Paint, lumber, and plumbing fixtures led seasonal sales in suburban outlets."
+H086,2026-12-17T13:15:00Z,Tech Wire,Terminal Multiplexer Release Adds Session Search Shortcut,Users can jump between panes and scrollback history using a single keybinding.
+H087,2026-12-17T13:20:00Z,Sports Ledger,Volleyball Tournament Crowns Champions After Five-Set Final,The match lasted two hours and ended 15-12 in the deciding set.
+H088,2026-12-17T13:25:00Z,Science Bulletin,Researchers Track Bird Migration Along Coastal Wetland,Radar and visual counts recorded stopover flocks during autumn passage.
+H089,2026-12-17T13:30:00Z,Screen Beat,Podcast Network Launches Weekly Science Q&A Show,Episodes answer listener questions on everyday physics and biology.
+H090,2026-12-17T13:35:00Z,Civic Herald,Library System Adds E-Book Borrowing Limit Increase,Cardholders can now borrow up to eight digital titles at once.
+H091,2026-12-17T13:40:00Z,Metro Daily,Transport Ministry Opens Comment Period on Rail Timetable Changes,Commuters have until next Friday to submit feedback on early morning trains.
+H092,2026-12-17T13:45:00Z,Market Watch,Regional Bank Opens Branch in Growing Tech Corridor,"The branch offers business accounts, advisory desks, and 24-hour ATMs."
+H093,2026-12-17T13:50:00Z,Tech Wire,Open Image Editor Adds Batch Color Profile Conversion,Photographers can convert hundreds of files to sRGB in one pass.
+H094,2026-12-17T13:55:00Z,Sports Ledger,Archery Club Hosts Open Practice Session for Newcomers,Equipment rental and basic safety instruction are included for first-timers.
+H095,2026-12-17T14:00:00Z,Science Bulletin,Hydrologists Measure Snowpack Depth in Mountain Watershed,Manual snow courses and satellite data help estimate spring runoff.
+H096,2026-12-17T14:05:00Z,Screen Beat,Dance Company Announces Spring Season Repertoire,Program includes four contemporary works and two revived repertory pieces.
+H097,2026-12-17T14:10:00Z,Civic Herald,County Fairgrounds Hosts Weekend Farmers Market,"Local growers set up stalls selling produce, honey, and baked goods."
+H098,2026-12-17T14:15:00Z,Metro Daily,City Council Approves New Bus Lane Plan,The council voted 9-3 to add dedicated bus lanes along three main corridors starting next month.
+H099,2026-12-17T14:20:00Z,Market Watch,Solar Installer Signs Commercial Rooftop Agreement,The project will add 1.2 megawatts of capacity across four warehouse roofs.
+H100,2026-12-17T14:25:00Z,Tech Wire,Browser Extension Adds Tab Grouping by Domain,Users can collapse or expand tabs from the same website with one click.
+H101,2026-12-17T14:30:00Z,Sports Ledger,Gymnastics Meet Features Junior Vault and Floor Routines,Eighty gymnasts competed across age brackets at the district gym.
+H102,2026-12-17T14:35:00Z,Science Bulletin,Biologists Study Seed Dispersal in Forest Restoration Plots,Cameras and seed traps monitored native tree recovery over one year.
+H103,2026-12-17T14:40:00Z,Screen Beat,Children's Puppet Troupe Schedules Holiday Matinee Shows,Performances run twice daily for two weeks with interactive storytelling.
+H104,2026-12-17T14:45:00Z,Civic Herald,Municipal Pool Reopens After Lane Repainting,Lap lanes and diving wells reopened following scheduled maintenance.
+H105,2026-12-17T14:50:00Z,Metro Daily,Local Officials Review Flood Drainage Upgrades Before Rainy Season,Engineers inspected culvert clearing progress in low-lying wards.
+H106,2026-12-17T14:55:00Z,Market Watch,Shipping Company Reports Lower Fuel Cost Per Ton-Mile,Route optimization and vessel speed adjustments trimmed fuel expenses.
+H107,2026-12-17T15:00:00Z,Tech Wire,Open Source Editor Adds Faster Markdown Preview Sync,Scrolling between source text and rendered preview now stays aligned.
+H108,2026-12-17T15:05:00Z,Sports Ledger,Fencing Club Hosts Regional Foil and Epee Clinic,"Athletes practiced footwork, distance control, and bout tactics."
+H109,2026-12-17T15:10:00Z,Science Bulletin, astronomers Measure Magnetic Field in Nearby Star-Forming Cloud,Polarized light observations mapped magnetic lines across dense gas.
+H110,2026-12-17T15:15:00Z,Screen Beat,Local Choir Prepares Annual Winter Benefit Concert,Proceeds from tickets support school music instrument loans.
+H111,2026-12-17T15:20:00Z,Civic Herald,City Launches Online Portal for Street Tree Pruning Requests,Residents can submit location pins for overhanging branches near sidewalks.
+H112,2026-12-17T15:25:00Z,Metro Daily,Review Board Publishes Summary of Public Transport Fare Study,"Findings cover transfer discounts, pass pricing, and off-peak options."
+H113,2026-12-17T15:30:00Z,Market Watch,Auto Parts Supplier Expands Distribution Warehouse,The new wing adds automated sorting racks for regional dealers.
+H114,2026-12-17T15:35:00Z,Tech Wire,Python Data Library Adds Faster CSV Reader Option,Multi-threaded parsing speeds up loading large tabular text files.
+H115,2026-12-17T15:40:00Z,Sports Ledger,Triathlon Organizers Confirm Swim Course Water Quality Tests,Routine sampling met standards ahead of next month's event.
+H116,2026-12-17T15:45:00Z,Science Bulletin,Researchers Test Drought-Tolerant Wheat Lines in Field Trials,Agronomists compared grain yield under reduced irrigation schedules.
+H117,2026-12-17T15:50:00Z,Screen Beat,Photography Collective Opens Group Show on Night Commutes,Exhibits feature long-exposure street scenes captured after dusk.
+H118,2026-12-17T15:55:00Z,Civic Herald,Bus Stop Shelters Added at Six High-Ridership Stops,New shelters include benches and route maps for waiting passengers.
+H119,2026-12-17T16:00:00Z,Metro Daily,Municipal Commission Releases Annual Accessibility Audit,"The review tracks curb ramps, crossings, and public building entrances."
+H120,2026-12-17T16:05:00Z,Market Watch,Packaging Firm Introduces Recyclable Mailer Bags,The bags are made from mono-material polyethylene for curbside recycling.
