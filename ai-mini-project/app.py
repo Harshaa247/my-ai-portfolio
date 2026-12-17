@@ -95,9 +95,12 @@ def categorize_batch(client: Groq, model: str, batch_df: pd.DataFrame) -> dict[s
     user_prompt = json.dumps({"headlines": compact_records}, ensure_ascii=False)
 
     data = call_groq_json(client, model, system_prompt, user_prompt)
-    if isinstance(data, str):
+    while isinstance(data, str):
+      try:
         data = json.loads(data)
-
+      except Exception:
+        data = {}
+    items = data.get("items") if isinstance(data, dict) else []
     items = data.get("items")
     if not isinstance(items, list) or not items:
         raise ValueError("Invalid categorization structure returned by model.")
