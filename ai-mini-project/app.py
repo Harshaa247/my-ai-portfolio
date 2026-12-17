@@ -16,7 +16,7 @@ CATEGORIES = [
     "Other",
 ]
 DEFAULT_MODEL = "openai/gpt-oss-20b"
-BATCH_SIZE = 25
+BATCH_SIZE = 10
 REQUIRED_COLUMNS = ["headline_id", "published_at", "source", "headline", "snippet"]
 
 
@@ -183,7 +183,7 @@ def categorize_headlines(client: Groq, model: str, df: pd.DataFrame) -> pd.DataF
 
 
 def generate_daily_brief(client: Groq, model: str, df: pd.DataFrame) -> dict[str, Any]:
-    sample_df = df.head(40)
+    sample_df = df.head(15)
     compact_records = sample_df[["headline_id", "category", "headline", "snippet"]].to_dict(
         orient="records"
     )
