@@ -2,14 +2,22 @@ import json
 import os
 from typing import Any
 
+from groq import Groq
 import pandas as pd
 import streamlit as st
-from groq import Groq
 
-REQUIRED_COLUMNS = ["headline_id", "published_at", "source", "headline", "snippet"]
-CATEGORIES = ["Politics", "Business", "Tech", "Sports", "Science", "Entertainment", "Other"]
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+CATEGORIES = [
+    "Politics",
+    "Business",
+    "Tech",
+    "Sports",
+    "Science",
+    "Entertainment",
+    "Other",
+]
+DEFAULT_MODEL = "openai/gpt-oss-20b"
 BATCH_SIZE = 25
+REQUIRED_COLUMNS = ["headline_id", "published_at", "source", "headline", "snippet"]
 
 
 def get_groq_api_key() -> str | None:
@@ -59,6 +67,38 @@ def load_and_validate_csv(uploaded_file) -> tuple[pd.DataFrame | None, str | Non
     return df, info_msg
 
 
+def _strip_code_fences(raw_text: str) -> str:
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines:
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    return cleaned
+
+
+def _parse_json_payload(payload: Any) -> Any:
+    current = payload
+    for _ in range(5):
+        if not isinstance(current, str):
+            break
+        cleaned = _strip_code_fences(current)
+        if not cleaned:
+            raise ValueError("Model returned an empty JSON string.")
+        try:
+            current = json.loads(cleaned)
+        except json.JSONDecodeError:
+            start = cleaned.find("{")
+            end = cleaned.rfind("}")
+            if start != -1 and end != -1 and end > start:
+                current = json.loads(cleaned[start : end + 1])
+            else:
+                raise
+    return current
+
+
 def call_groq_json(client: Groq, model: str, system_prompt: str, user_prompt: str) -> dict[str, Any]:
     response = client.chat.completions.create(
         model=model,
@@ -71,16 +111,16 @@ def call_groq_json(client: Groq, model: str, system_prompt: str, user_prompt: st
     )
     content = response.choices[0].message.content
     if not content:
-raise ValueError("Groq returned an empty response.")
-    text = content.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    parsed = json.loads(text)
-    while isinstance(parsed, str):
-        parsed = json.loads(parsed.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip())
+        raise ValueError("Groq returned an empty response.")
+
+    parsed = _parse_json_payload(content)
     if isinstance(parsed, list):
         return {"items": parsed, "sentences": parsed}
     if not isinstance(parsed, dict):
         raise ValueError("Model did not return a JSON object.")
     return parsed
+
+
 def categorize_batch(client: Groq, model: str, batch_df: pd.DataFrame) -> dict[str, dict[str, Any]]:
     compact_records = batch_df[["headline_id", "headline", "snippet"]].to_dict(orient="records")
 
@@ -90,36 +130,35 @@ def categorize_batch(client: Groq, model: str, batch_df: pd.DataFrame) -> dict[s
         "Also detect if the headline is clickbait (exaggerated curiosity gap, sensational hook, "
         "or withholding key facts) and give a concise, neutral reason if true. "
         "Return ONLY valid JSON matching: "
-        '{"items": [{"headline_id": "...", "category": "...", "is_clickbait": true/false, "clickbait_reason": "..."}]}'
+        '\'{"items": [{"headline_id": "...", "category": "...", "is_clickbait": true/false, "clickbait_reason": "..."}]}\''
     )
     user_prompt = json.dumps({"headlines": compact_records}, ensure_ascii=False)
 
-    data = call_groq_json(client, model, system_prompt, user_prompt)
-    while isinstance(data, str):
-      try:
-        data = json.loads(data)
-      except Exception:
-        data = {}
-    items = data.get("items") if isinstance(data, dict) else []
-    items = data.get("items")
+    data = _parse_json_payload(call_groq_json(client, model, system_prompt, user_prompt))
+    items = data.get("items") if isinstance(data, dict) else None
     if not isinstance(items, list) or not items:
         raise ValueError("Invalid categorization structure returned by model.")
 
     parsed_map: dict[str, dict[str, Any]] = {}
     for row in items:
+        if not isinstance(row, dict):
+            continue
         hid = str(row.get("headline_id", "")).strip()
+        if not hid:
+            continue
         cat = str(row.get("category", "Other")).strip()
         if cat not in CATEGORIES:
             cat = "Other"
         is_cb = bool(row.get("is_clickbait", False))
-        reason = str(row.get("clickbait_reason", "")).strip()
-        if not is_cb:
-            reason = ""
+        reason = str(row.get("clickbait_reason", "")).strip() if is_cb else ""
         parsed_map[hid] = {
             "category": cat,
             "is_clickbait": is_cb,
             "clickbait_reason": reason,
         }
+
+    if not parsed_map:
+        raise ValueError("No valid categorized items returned by model.")
     return parsed_map
 
 
@@ -131,30 +170,38 @@ def categorize_headlines(client: Groq, model: str, df: pd.DataFrame) -> pd.DataF
         combined_map.update(batch_map)
 
     out = df.copy()
-    out["category"] = out["headline_id"].map(lambda x: combined_map.get(x, {}).get("category", "Other"))
-    out["is_clickbait"] = out["headline_id"].map(lambda x: combined_map.get(x, {}).get("is_clickbait", False))
-    out["clickbait_reason"] = out["headline_id"].map(lambda x: combined_map.get(x, {}).get("clickbait_reason", ""))
+    out["category"] = out["headline_id"].map(
+        lambda x: combined_map.get(x, {}).get("category", "Other")
+    )
+    out["is_clickbait"] = out["headline_id"].map(
+        lambda x: bool(combined_map.get(x, {}).get("is_clickbait", False))
+    )
+    out["clickbait_reason"] = out["headline_id"].map(
+        lambda x: combined_map.get(x, {}).get("clickbait_reason", "")
+    )
     return out
 
 
 def generate_daily_brief(client: Groq, model: str, df: pd.DataFrame) -> dict[str, Any]:
     sample_df = df.head(40)
-    compact_records = sample_df[["headline_id", "category", "headline", "snippet"]].to_dict(orient="records")
+    compact_records = sample_df[["headline_id", "category", "headline", "snippet"]].to_dict(
+        orient="records"
+    )
 
     system_prompt = (
         "You write neutral, strictly factual daily news briefs. "
         "CRITICAL RULES: "
-        "1) State ONLY facts explicitly present in the provided headlines and snippets. "
-        "2) Never add outside facts, speculation, or opinion/loaded words. "
-        "3) The combined text of all sentences must be AT MOST 200 words. "
-        "4) For every sentence, list the exact `headline_id` values from the input that support it. "
-        "Return ONLY valid JSON: "
-        '{"sentences": [{"text": "...", "headline_ids": ["ID1"]}]}'
+        '"1) State ONLY facts explicitly present in the provided headlines and snippets. " '
+        '"2) Never add outside facts, speculation, or opinion/loaded words. " '
+        '"3) The combined text of all sentences must be AT MOST 200 words. " '
+        '"4) For every sentence, list the exact `headline_id` values from the input that support it. " '
+        '"Return ONLY valid JSON: " '
+        '\'{"sentences": [{"text": "...", "headline_ids": ["ID1"]}]}\''
     )
     user_prompt = json.dumps({"items": compact_records}, ensure_ascii=False)
 
-    data = call_groq_json(client, model, system_prompt, user_prompt)
-    sentences = data.get("sentences")
+    data = _parse_json_payload(call_groq_json(client, model, system_prompt, user_prompt))
+    sentences = data.get("sentences") if isinstance(data, dict) else None
     if not isinstance(sentences, list) or not sentences:
         raise ValueError("Model returned an empty or malformed brief.")
 
@@ -163,6 +210,8 @@ def generate_daily_brief(client: Groq, model: str, df: pd.DataFrame) -> dict[str
     unverified_ids_found = []
 
     for s in sentences:
+        if not isinstance(s, dict):
+            continue
         text = str(s.get("text", "")).strip()
         raw_ids = s.get("headline_ids", [])
         if not text:
@@ -171,11 +220,13 @@ def generate_daily_brief(client: Groq, model: str, df: pd.DataFrame) -> dict[str
         matched = [cid for cid in cited_ids if cid in valid_ids]
         unmatched = [cid for cid in cited_ids if cid not in valid_ids]
         unverified_ids_found.extend(unmatched)
-        verified_sentences.append({
-            "text": text,
-            "headline_ids": matched,
-            "invalid_ids": unmatched,
-        })
+        verified_sentences.append(
+            {
+                "text": text,
+                "headline_ids": matched,
+                "invalid_ids": unmatched,
+            }
+        )
 
     if not verified_sentences:
         raise ValueError("No valid sentences found in daily brief output.")
@@ -243,11 +294,7 @@ def main() -> None:
     cat_df: pd.DataFrame = st.session_state["categorized_df"]
     brief_data: dict[str, Any] = st.session_state["brief_data"]
 
-    counts_series = (
-        cat_df["category"]
-        .value_counts()
-        .reindex(CATEGORIES, fill_value=0)
-    )
+    counts_series = cat_df["category"].value_counts().reindex(CATEGORIES, fill_value=0)
     counts_df = counts_series.reset_index()
     counts_df.columns = ["Category", "Count"]
 
@@ -262,7 +309,7 @@ def main() -> None:
         st.subheader("Daily Brief Panel")
         if brief_data["over_limit"]:
             st.warning(
-                f"Brief exceeded 200 words ({brief_data['raw_word_count']} words) and was truncated to 200 words."
+                f"Brief exceeded 200 words ({brief_data['raw_word_count']}) words and was truncated to 200 words."
             )
         if brief_data["unverified_ids"]:
             st.warning(
@@ -275,7 +322,7 @@ def main() -> None:
         with st.expander("Sentence Traceability (`headline_ids`)"):
             for idx, item in enumerate(brief_data["sentences"], start=1):
                 ids_label = ", ".join(item["headline_ids"]) if item["headline_ids"] else "None verified"
-                st.write(f"**S{idx}:** {item['text']}")
+                st.write(f"**{idx}.** {item['text']}")
                 st.caption(f"Sources: `{ids_label}`")
 
     st.divider()
