@@ -71,15 +71,16 @@ def call_groq_json(client: Groq, model: str, system_prompt: str, user_prompt: st
     )
     content = response.choices[0].message.content
     if not content:
-        raise ValueError("Groq returned an empty response.")
-    parsed = json.loads(content)
+raise ValueError("Groq returned an empty response.")
+    text = content.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    parsed = json.loads(text)
     while isinstance(parsed, str):
-        parsed = json.loads(parsed)
+        parsed = json.loads(parsed.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip())
     if isinstance(parsed, list):
-        return   {"items": parsed, "sentences": parsed}
+        return {"items": parsed, "sentences": parsed}
     if not isinstance(parsed, dict):
         raise ValueError("Model did not return a JSON object.")
-    return parsed 
+    return parsed
 def categorize_batch(client: Groq, model: str, batch_df: pd.DataFrame) -> dict[str, dict[str, Any]]:
     compact_records = batch_df[["headline_id", "headline", "snippet"]].to_dict(orient="records")
 
